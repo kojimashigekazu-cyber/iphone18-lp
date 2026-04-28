@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 18 — Apple</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ナビゲーション */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #000 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(100,120,255,0.15) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+
+    .hero-tag {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6e8efb;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(60px, 10vw, 120px);
+      font-weight: 700;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, #fff 0%, #a0a0ff 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+    }
+
+    .hero-sub {
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 300;
+      color: #aaa;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: #6e8efb;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #5a7df5;
+      transform: scale(1.03);
+    }
+
+    .btn-secondary {
+      color: #6e8efb;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid #6e8efb;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(110,142,251,0.1);
+      transform: scale(1.03);
+    }
+
+    /* 発売日バナー */
+    .announce-bar {
+      background: linear-gradient(90deg, #6e8efb, #a78bfa, #6e8efb);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      text-align: center;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* フィーチャーセクション */
+    .features {
+      padding: 100px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 18px;
+      color: #888;
+      margin-bottom: 64px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 24px;
+      padding: 40px 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: #6e8efb;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* カメラセクション */
+    .camera-section {
+      background: #0a0a0a;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .camera-section .section-title {
+      background: linear-gradient(135deg, #fff, #f0a0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .camera-specs {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .spec-item {
+      text-align: center;
+    }
+
+    .spec-number {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #f0a0ff, #6e8efb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .spec-label {
+      font-size: 14px;
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* カラーセクション */
+    .colors-section {
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .color-swatches {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .swatch::after {
+      content: attr(data-name);
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    .swatch-midnight { background: #1c1c1e; box-shadow: 0 0 0 2px #444; }
+    .swatch-starlight { background: #f5f0e8; box-shadow: 0 0 0 2px #888; }
+    .swatch-blue { background: #4a90d9; box-shadow: 0 0 0 2px #6e8efb; }
+    .swatch-pink { background: #e8a0b0; box-shadow: 0 0 0 2px #f0a0a0; }
+    .swatch-purple { background: #9b59b6; box-shadow: 0 0 0 2px #a78bfa; }
+    .swatch-green { background: #4caf7d; box-shadow: 0 0 0 2px #5cbf8d; }
+
+    /* 価格セクション */
+    .pricing {
+      background: #0a0a0a;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .pricing-cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .pricing-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 24px;
+      padding: 48px 40px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .pricing-card.featured {
+      border-color: #6e8efb;
+      background: linear-gradient(160deg, #111 0%, #1a1a3e 100%);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .pricing-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .price {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 20px 0;
+    }
+
+    .pricing-card .price span {
+      font-size: 20px;
+      font-weight: 400;
+      color: #888;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      text-align: left;
+      margin: 24px 0;
+    }
+
+    .pricing-card ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #222;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .pricing-card ul li::before {
+      content: "✓ ";
+      color: #6e8efb;
+      font-weight: 700;
+    }
+
+    .pricing-card .btn-primary {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    /* フッター */
+    footer {
+      padding: 60px 40px;
+      text-align: center;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #555;
+      line-height: 2;
+    }
+
+    /* スクロールアニメーション */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <nav>
+    <div class="logo">🍎 Apple</div>
+    <ul>
+      <li><a href="#">iPhone 18</a></li>
+      <li><a href="#">スペック</a></li>
+      <li><a href="#">カメラ</a></li>
+      <li><a href="#">購入</a></li>
+    </ul>
+  </nav>
+
+  <!-- 発売日バナー -->
+  <div class="announce-bar">
+    📅 2026年9月19日 発売開始 — 予約受付中
+  </div>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <p class="hero-tag">Introducing</p>
+    <h1>iPhone 18</h1>
+    <p class="hero-sub">想像を超えた。すべての境界を。</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">今すぐ予約</a>
+      <a href="#" class="btn-secondary">詳しく見る</a>
+    </div>
+  </section>
+
+  <!-- フィーチャー -->
+  <section class="features">
+    <h2 class="section-title fade-in">次世代のすべてが、ここに。</h2>
+    <p class="section-sub fade-in">A20 Bionicチップが、あらゆる体験を刷新する。</p>
+    <div class="feature-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">⚡</div>
+        <h3>A20 Bionicチップ</h3>
+        <p>前世代比40%高速化。AIタスクを瞬時に処理し、バッテリー効率も大幅に向上。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🔋</div>
+        <h3>驚異のバッテリー</h3>
+        <p>最大32時間のビデオ再生。一日中、何でもできる。充電を気にせず使い続けられる。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🌐</div>
+        <h3>衛星通信 第3世代</h3>
+        <p>どこにいても繋がれる。山の中でも、海の上でも。緊急時も安心の接続性。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🤖</div>
+        <h3>Apple Intelligence 3.0</h3>
+        <p>より賢く、より速く、よりあなたらしく。デバイス上で完結するプライベートAI。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🖥️</div>
+        <h3>ProMotion 120Hz</h3>
+        <p>6.3インチ Super Retina XDRディスプレイ。どの角度からも美しい、圧倒的な表示品質。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🔒</div>
+        <h3>フェイスID 第5世代</h3>
+        <p>より広い角度、より速い認証。マスクをしたままでも、暗闇でも確実にロック解除。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- カメラ -->
+  <section class="camera-section">
+    <h2 class="section-title fade-in">カメラ。<br>プロを超えた。</h2>
+    <p class="section-sub fade-in">スマートフォンの限界を、また更新した。</p>
+    <div class="camera-specs fade-in">
+      <div class="spec-item">
+        <div class="spec-number">200MP</div>
+        <div class="spec-label">メインカメラ</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-number">10×</div>
+        <div class="spec-label">光学ズーム</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-number">8K</div>
+        <div class="spec-label">動画撮影</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-number">AI</div>
+        <div class="spec-label">自動補正</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- カラー -->
+  <section class="colors-section">
+    <h2 class="section-title fade-in">6色のあなたへ。</h2>
+    <p class="section-sub fade-in">どれを選んでも、あなたらしい一台に。</p>
+    <div class="color-swatches fade-in">
+      <div class="swatch swatch-midnight" data-name="ミッドナイト"></div>
+      <div class="swatch swatch-starlight" data-name="スターライト"></div>
+      <div class="swatch swatch-blue" data-name="ブルー"></div>
+      <div class="swatch swatch-pink" data-name="ピンク"></div>
+      <div class="swatch swatch-purple" data-name="パープル"></div>
+      <div class="swatch swatch-green" data-name="グリーン"></div>
+    </div>
+  </section>
+
+  <!-- 価格 -->
+  <section class="pricing">
+    <h2 class="section-title fade-in">モデルを選ぶ。</h2>
+    <p class="section-sub fade-in">あなたにぴったりの iPhone 18 を。</p>
+    <div class="pricing-cards fade-in">
+      <div class="pricing-card">
+        <h3>iPhone 18</h3>
+        <p style="color:#888;font-size:14px;">6.3インチ</p>
+        <div class="price">¥159,800<span>〜</span></div>
+        <ul>
+          <li>A20 Bionicチップ</li>
+          <li>200MPメインカメラ</li>
+          <li>128GB〜1TB</li>
+          <li>最大32時間バッテリー</li>
+        </ul>
+        <a href="#" class="btn-primary">購入する</a>
+      </div>
+      <div class="pricing-card featured">
+        <h3>iPhone 18 Pro</h3>
+        <p style="color:#a78bfa;font-size:14px;">6.3インチ ／ おすすめ</p>
+        <div class="price">¥189,800<span>〜</span></div>
+        <ul>
+          <li>A20 Pro Bionicチップ</li>
+          <li>200MP トリプルカメラ</li>
+          <li>256GB〜2TB</li>
+          <li>最大36時間バッテリー</li>
+        </ul>
+        <a href="#" class="btn-primary">購入する</a>
+      </div>
+      <div class="pricing-card">
+        <h3>iPhone 18 Pro Max</h3>
+        <p style="color:#888;font-size:14px;">6.9インチ</p>
+        <div class="price">¥219,800<span>〜</span></div>
+        <ul>
+          <li>A20 Pro Bionicチップ</li>
+          <li>200MP トリプルカメラ</li>
+          <li>256GB〜2TB</li>
+          <li>最大42時間バッテリー</li>
+        </ul>
+        <a href="#" class="btn-primary">購入する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <p>© 2026 Apple Inc. All rights reserved.<br>
+    これはデモ用のサンプルページです。実際のApple製品ページとは関係ありません。</p>
+  </footer>
+
+  <script>
+    // スクロールアニメーション
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
